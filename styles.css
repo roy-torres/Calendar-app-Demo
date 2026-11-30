@@ -27,6 +27,8 @@ h3{margin:0 0 var(--s2);font-size:16px}
 
 .notice{margin:0 0 var(--s3);padding:var(--s2) var(--s3);border:1px solid var(--danger);border-radius:var(--s2);color:var(--danger);max-width:none}
 
+.notice:empty{margin:0;padding:0;border:0}
+
 /* grid */
 table{width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid var(--line)}
 th{padding:var(--s2);font-size:14px;font-weight:600;color:var(--muted);background:var(--band);border:1px solid var(--line)}
@@ -66,5 +68,10 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border:2px solid var(--
   .count{display:inline-block}
   th{padding:var(--s1);font-size:12px}
   .row{grid-template-columns:1fr}
+}
+@media (forced-colors:active){
+  .cell[aria-current="date"] .num{border:2px solid CanvasText}
+  .chip,.count{border:1px solid CanvasText}
+  .btn.primary{border:2px solid ButtonText}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

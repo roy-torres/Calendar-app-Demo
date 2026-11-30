@@ -60,3 +60,21 @@ Out of scope: recurring events, week/day views, drag and drop, accounts or sync,
 - Tab focus inside the dialog relies on the native `<dialog>` behavior; I did not test Tab wrapping by hand.
 - No git repo in this folder yet. If you add one, add a `.gitignore` (`.env`, `.env.*`, `.claude/settings.local.json`, `.claude/logs/`) before the first commit.
 - Both reference PDFs are on the Desktop; I used the numbers in `claude.md` (4px grid, 48px buttons) and did not re-read the books.
+
+---
+
+# Accessibility patches (from the a11y review)
+
+- [x] 1. `role="grid"` on the table; Home/End (week start/end) and PageUp/PageDown (month) keys.
+- [x] 2. Form error summary (`role="alert"`) listing every problem; hidden again when the form is reset.
+- [x] 3. Notice is always rendered (empty = zero height) so a screen reader announces it when text is set.
+- [x] 4. `forced-colors` rules: borders for today's number, chips, count badge and primary button.
+- [x] 5. `aria-required="true"` on Title and Date.
+- [x] 6. Picking an event from the day list moves focus to the dialog heading ("Edit event").
+- [x] 7. Clicking the backdrop no longer closes the dialog (no accidental loss of typed input).
+
+## Review
+- Files changed: `index.html`, `styles.css`, `app.js`. No new files or libraries.
+- Tested at 1280px: grid role present; from Nov 18, Home goes to Nov 15, End to Nov 21, PageDown to Dec 21; two errors show in one alert and focus goes to the first bad field; a valid save works; focus lands on the heading after choosing a listed event; a backdrop click leaves the dialog open; the corrupt-storage notice is visible with its text; delete still works; 0 console errors.
+- Not tested: a real screen reader, and forced-colors mode (the CSS is in place but I did not render it).
+- Left as is (low priority): `aria-live` on the month heading, fixed px font sizes, day-cell names that do not start with the visible number.

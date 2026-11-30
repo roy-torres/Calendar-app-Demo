@@ -13,7 +13,7 @@ let editingId = null;
 let returnTo = null;                // how to put focus back after the dialog closes
 
 /* ---------- storage ---------- */
-function notice(msg) { const n = $('#notice'); n.textContent = msg; n.hidden = !msg; }
+function notice(msg) { $('#notice').textContent = msg; }
 
 function clean(e) {                 // keep only well-formed events from storage
   if (!e || typeof e.id !== 'string' || typeof e.title !== 'string') return null;
@@ -109,6 +109,14 @@ $('#grid-body').addEventListener('click', e => {
 $('#grid-body').addEventListener('keydown', e => {
   const b = e.target.closest('.cell'); if (!b) return;
   const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+  if (e.key === 'PageUp' || e.key === 'PageDown') {
+    e.preventDefault(); moveMonth(e.key === 'PageUp' ? -1 : 1, true); focusCell(activeDate); return;
+  }
+  if (e.key === 'Home' || e.key === 'End') {
+    e.preventDefault();
+    const w = parseIso(b.dataset.date); w.setDate(w.getDate() + (e.key === 'Home' ? -w.getDay() : 6 - w.getDay()));
+    focusCell(iso(w)); return;
+  }
   if (step === undefined) return;
   e.preventDefault();
   const d = parseIso(b.dataset.date); d.setDate(d.getDate() + step);
@@ -133,6 +141,7 @@ const dlg = $('#dlg'), form = $('#form');
 const FIELDS = ['title', 'date', 'start', 'end', 'notes'];
 
 function clearErrors() {
+  $('#form-error').hidden = true;
   FIELDS.forEach(f => {
     const input = $('#f-' + f), err = $('#err-' + f);
     err.hidden = true; err.textContent = ''; input.removeAttribute('aria-invalid');
@@ -162,7 +171,7 @@ function listDay(date) {
     const li = document.createElement('li');
     const b = el('button', 'btn', label(e)); b.type = 'button';
     b.setAttribute('aria-label', `Edit ${label(e)}`);
-    b.addEventListener('click', () => { fill(e, date); $('#f-title').focus(); });
+    b.addEventListener('click', () => { fill(e, date); $('#dlg-title').focus(); });
     li.append(b); ul.append(li);
   });
   $('#day-events-wrap').hidden = list.length === 0;
@@ -179,7 +188,6 @@ function openDialog(date, ev, back) {
 function closeDialog() { if (dlg.open) dlg.close(); }
 dlg.addEventListener('close', () => { if (returnTo) returnTo(); returnTo = null; });
 $('#cancel').addEventListener('click', closeDialog);
-dlg.addEventListener('click', e => { if (e.target === dlg) closeDialog(); });   // click on the backdrop
 
 function validate() {
   const errs = {};
@@ -206,6 +214,8 @@ form.addEventListener('submit', e => {
       input.setAttribute('aria-invalid', 'true');
       input.setAttribute('aria-describedby', `${input.getAttribute('aria-describedby') || ''} ${err.id}`.trim());
     });
+    const s = $('#form-error'); s.hidden = false;
+    s.textContent = `${bad.length} problem${bad.length > 1 ? 's' : ''} to fix. ${bad.map(f => errs[f]).join(' ')}`;
     $('#f-' + bad[0]).focus();
     return;
   }

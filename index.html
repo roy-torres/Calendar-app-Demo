@@ -20,9 +20,9 @@
     </div>
   </header>
 
-  <p id="notice" class="notice" role="status" hidden></p>
+  <p id="notice" class="notice" role="status"></p>
 
-  <table id="grid" aria-labelledby="month-label">
+  <table id="grid" role="grid" aria-labelledby="month-label">
     <thead>
       <tr>
         <th scope="col"><span aria-hidden="true">Sun</span><span class="sr">Sunday</span></th>
@@ -40,7 +40,8 @@
 
 <dialog id="dlg" aria-labelledby="dlg-title">
   <form id="form" novalidate>
-    <h2 id="dlg-title">Add event</h2>
+    <h2 id="dlg-title" tabindex="-1">Add event</h2>
+    <p id="form-error" class="err" role="alert" hidden></p>
 
     <section id="day-events-wrap" hidden aria-labelledby="day-events-h">
       <h3 id="day-events-h">Events on this day</h3>
@@ -49,14 +50,14 @@
 
     <div class="field">
       <label for="f-title">Title</label>
-      <input id="f-title" name="title" type="text" autocomplete="off" aria-describedby="hint-title">
+      <input id="f-title" name="title" type="text" autocomplete="off" aria-required="true" aria-describedby="hint-title">
       <span id="hint-title" class="hint">Required, up to 80 characters.</span>
       <span id="err-title" class="err" hidden></span>
     </div>
 
     <div class="field">
       <label for="f-date">Date</label>
-      <input id="f-date" name="date" type="date">
+      <input id="f-date" name="date" type="date" aria-required="true">
       <span id="err-date" class="err" hidden></span>
     </div>
 
