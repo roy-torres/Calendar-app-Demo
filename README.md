@@ -1,6 +1,8 @@
 # Calendar app (month view)
 
-**Live demo:** https://roy-torres.github.io/Calendar-app-Demo/
+**Live demo:**
+- Netlify: https://calendar-app-demo-2hnu.netlify.app
+- GitHub Pages: https://roy-torres.github.io/Calendar-app-Demo/
 
 A small month-view calendar built as a course exercise. Add, edit and delete events; they are saved in your browser. Plain HTML, CSS and JavaScript, with no libraries, no build step and no network calls.
 
