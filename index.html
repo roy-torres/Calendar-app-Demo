@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Calendar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to calendar</a>
+<main>
+  <header class="bar">
+    <h1 id="month-label" aria-live="polite"></h1>
+    <div class="controls">
+      <button type="button" class="btn icon" id="prev" aria-label="Previous month">&#8249;</button>
+      <button type="button" class="btn icon" id="next" aria-label="Next month">&#8250;</button>
+      <button type="button" class="btn" id="today">Today</button>
+      <button type="button" class="btn primary" id="add">Add event</button>
+    </div>
+  </header>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <table id="grid" aria-labelledby="month-label">
+    <thead>
+      <tr>
+        <th scope="col"><span aria-hidden="true">Sun</span><span class="sr">Sunday</span></th>
+        <th scope="col"><span aria-hidden="true">Mon</span><span class="sr">Monday</span></th>
+        <th scope="col"><span aria-hidden="true">Tue</span><span class="sr">Tuesday</span></th>
+        <th scope="col"><span aria-hidden="true">Wed</span><span class="sr">Wednesday</span></th>
+        <th scope="col"><span aria-hidden="true">Thu</span><span class="sr">Thursday</span></th>
+        <th scope="col"><span aria-hidden="true">Fri</span><span class="sr">Friday</span></th>
+        <th scope="col"><span aria-hidden="true">Sat</span><span class="sr">Saturday</span></th>
+      </tr>
+    </thead>
+    <tbody id="grid-body"></tbody>
+  </table>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="form" novalidate>
+    <h2 id="dlg-title">Add event</h2>
+
+    <section id="day-events-wrap" hidden aria-labelledby="day-events-h">
+      <h3 id="day-events-h">Events on this day</h3>
+      <ul id="day-events"></ul>
+    </section>
+
+    <div class="field">
+      <label for="f-title">Title</label>
+      <input id="f-title" name="title" type="text" autocomplete="off" aria-describedby="hint-title">
+      <span id="hint-title" class="hint">Required, up to 80 characters.</span>
+      <span id="err-title" class="err" hidden></span>
+    </div>
+
+    <div class="field">
+      <label for="f-date">Date</label>
+      <input id="f-date" name="date" type="date">
+      <span id="err-date" class="err" hidden></span>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="f-start">Start time (optional)</label>
+        <input id="f-start" name="start" type="time">
+        <span id="err-start" class="err" hidden></span>
+      </div>
+      <div class="field">
+        <label for="f-end">End time (optional)</label>
+        <input id="f-end" name="end" type="time">
+        <span id="err-end" class="err" hidden></span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-notes">Notes (optional)</label>
+      <textarea id="f-notes" name="notes" rows="3" aria-describedby="hint-notes"></textarea>
+      <span id="hint-notes" class="hint">Up to 500 characters.</span>
+      <span id="err-notes" class="err" hidden></span>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary" id="save">Save</button>
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <button type="button" class="btn danger" id="delete" hidden>Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/logs/
+.playwright-mcp/
+.DS_Store
