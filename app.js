@@ -49,6 +49,18 @@ const eventsOn = date => events.filter(e => e.date === date).sort(byTime);
 const label = e => `${e.start ? e.start + (e.end ? ' to ' + e.end : '') + ' ' : ''}${e.title}`;
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
+/* Tailwind classes for elements built here. Keep each class written out in full so the CSS build can find it.
+   'cell' is also the hook the code below uses to find day buttons. */
+const CELL = 'cell group flex w-full min-h-28 flex-wrap content-start items-start border-0 p-2 text-left cursor-pointer hover:bg-band focus-visible:-outline-offset-3 narrow:min-h-14 narrow:p-1';
+const CELL_IN_MONTH = 'bg-transparent text-ink';
+const CELL_OTHER_MONTH = 'other bg-band text-muted';
+const TD = 'border border-line p-0 align-top';
+const NUM = 'num inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1 font-semibold group-aria-[current=date]:bg-accent group-aria-[current=date]:text-white group-aria-[current=date]:forced-colors:border-2 group-aria-[current=date]:forced-colors:border-[CanvasText]';
+const COUNT = 'count ml-1 hidden min-w-5 rounded-full bg-chip px-1 text-center text-xs font-semibold text-chip-ink narrow:inline-block forced-colors:border forced-colors:border-[CanvasText]';
+const CHIP = 'chip mt-1 block min-w-0 shrink-0 basis-full truncate rounded-sm bg-chip px-2 py-0.5 text-[13px] leading-5 text-chip-ink narrow:hidden forced-colors:border forced-colors:border-[CanvasText]';
+const MORE = 'more mt-1 block shrink-0 basis-full text-[13px] text-muted narrow:hidden';
+const DAY_BTN = 'btn w-full justify-start rounded-lg text-left';
+
 /* ---------- grid ---------- */
 function render() {
   const y = view.getFullYear(), m = view.getMonth();
@@ -64,16 +76,16 @@ function render() {
     for (let c = 0; c < 7; c++) {
       const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + r * 7 + c);
       const key = iso(d), list = eventsOn(key);
-      const td = document.createElement('td');
-      const b = el('button', 'cell' + (inView(d) ? '' : ' other'));
+      const td = el('td', TD);
+      const b = el('button', CELL + ' ' + (inView(d) ? CELL_IN_MONTH : CELL_OTHER_MONTH));
       b.type = 'button'; b.dataset.date = key;
       b.tabIndex = key === activeDate ? 0 : -1;
       if (key === today) b.setAttribute('aria-current', 'date');
-      const n = el('span', 'num', String(d.getDate()));
+      const n = el('span', NUM, String(d.getDate()));
       b.append(n);
-      if (list.length) b.append(el('span', 'count', String(list.length)));
-      list.slice(0, 2).forEach(e => b.append(el('span', 'chip', label(e))));
-      if (list.length > 2) b.append(el('span', 'more', `+${list.length - 2} more`));
+      if (list.length) b.append(el('span', COUNT, String(list.length)));
+      list.slice(0, 2).forEach(e => b.append(el('span', CHIP, label(e))));
+      if (list.length > 2) b.append(el('span', MORE, `+${list.length - 2} more`));
       const day = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
       b.setAttribute('aria-label', list.length
         ? `${day}, ${list.length} event${list.length > 1 ? 's' : ''}: ${list.map(label).join('; ')}`
@@ -169,7 +181,7 @@ function listDay(date) {
   ul.replaceChildren();
   list.forEach(e => {
     const li = document.createElement('li');
-    const b = el('button', 'btn', label(e)); b.type = 'button';
+    const b = el('button', DAY_BTN, label(e)); b.type = 'button';
     b.setAttribute('aria-label', `Edit ${label(e)}`);
     b.addEventListener('click', () => { fill(e, date); $('#dlg-title').focus(); });
     li.append(b); ul.append(li);

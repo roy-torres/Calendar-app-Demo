@@ -1,0 +1,53 @@
+/* Tailwind CSS v4. Build: npm run build  (writes ./styles.css)
+   source(none) turns off automatic file scanning; only the two files below are read. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../app.js";
+
+/* Design tokens. Hex values are the same ones the calendar already used, so contrast is unchanged. */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #1F2933;
+  --color-muted: #52606D;
+  --color-band: #F5F7FA;
+  --color-line: #CBD2D9;
+  --color-field: #7B8794;
+  --color-accent: #1D4ED8;
+  --color-accent-d: #1E40AF;
+  --color-chip: #E0E7FF;
+  --color-chip-ink: #1E3A8A;
+  --color-danger: #B42318;
+}
+
+/* Small-screen variant: same 860px breakpoint the calendar used before. */
+@custom-variant narrow (@media (max-width: 860px));
+
+@layer base {
+  /* Visible focus ring on every control (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Repeated pieces: buttons, text fields and error messages. Everything else is utilities in the markup. */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-ink bg-white px-5 text-base font-medium text-ink hover:bg-band;
+  }
+  .btn-icon {
+    @apply min-w-12 px-0 text-2xl leading-none;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:bg-accent-d forced-colors:border-2 forced-colors:border-[ButtonText];
+  }
+  .btn-danger {
+    @apply border-danger text-danger;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-lg border border-field bg-white px-4 py-2 text-base text-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-danger;
+  }
+  .err {
+    @apply text-sm font-semibold text-danger before:content-['Error:_'];
+  }
+}

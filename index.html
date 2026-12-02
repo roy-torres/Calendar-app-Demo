@@ -7,84 +7,84 @@
 <title>Calendar</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<a class="skip" href="#grid">Skip to calendar</a>
-<main>
-  <header class="bar">
-    <h1 id="month-label" aria-live="polite"></h1>
-    <div class="controls">
-      <button type="button" class="btn icon" id="prev" aria-label="Previous month">&#8249;</button>
-      <button type="button" class="btn icon" id="next" aria-label="Next month">&#8250;</button>
+<body class="bg-white text-base text-ink">
+<a class="absolute -left-[999px] focus:top-4 focus:left-4 focus:z-20 focus:bg-ink focus:px-4 focus:py-2 focus:text-white" href="#grid">Skip to calendar</a>
+<main class="mx-auto max-w-[1100px] px-4 py-6 narrow:px-2 narrow:py-4">
+  <header class="mb-4 flex flex-wrap items-center justify-between gap-4">
+    <h1 id="month-label" aria-live="polite" class="text-[28px] leading-[1.2] font-bold narrow:text-2xl"></h1>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn btn-icon" id="prev" aria-label="Previous month">&#8249;</button>
+      <button type="button" class="btn btn-icon" id="next" aria-label="Next month">&#8250;</button>
       <button type="button" class="btn" id="today">Today</button>
-      <button type="button" class="btn primary" id="add">Add event</button>
+      <button type="button" class="btn btn-primary" id="add">Add event</button>
     </div>
   </header>
 
-  <p id="notice" class="notice" role="status"></p>
+  <p id="notice" class="mb-4 rounded-lg border border-danger px-4 py-2 text-danger empty:m-0 empty:border-0 empty:p-0" role="status"></p>
 
-  <table id="grid" role="grid" aria-labelledby="month-label">
+  <table id="grid" role="grid" aria-labelledby="month-label" class="w-full table-fixed border-collapse border border-line">
     <thead>
-      <tr>
-        <th scope="col"><span aria-hidden="true">Sun</span><span class="sr">Sunday</span></th>
-        <th scope="col"><span aria-hidden="true">Mon</span><span class="sr">Monday</span></th>
-        <th scope="col"><span aria-hidden="true">Tue</span><span class="sr">Tuesday</span></th>
-        <th scope="col"><span aria-hidden="true">Wed</span><span class="sr">Wednesday</span></th>
-        <th scope="col"><span aria-hidden="true">Thu</span><span class="sr">Thursday</span></th>
-        <th scope="col"><span aria-hidden="true">Fri</span><span class="sr">Friday</span></th>
-        <th scope="col"><span aria-hidden="true">Sat</span><span class="sr">Saturday</span></th>
+      <tr class="[&>th]:border [&>th]:border-line [&>th]:bg-band [&>th]:p-2 [&>th]:text-sm [&>th]:font-semibold [&>th]:text-muted narrow:[&>th]:p-1 narrow:[&>th]:text-xs">
+        <th scope="col"><span aria-hidden="true">Sun</span><span class="sr-only">Sunday</span></th>
+        <th scope="col"><span aria-hidden="true">Mon</span><span class="sr-only">Monday</span></th>
+        <th scope="col"><span aria-hidden="true">Tue</span><span class="sr-only">Tuesday</span></th>
+        <th scope="col"><span aria-hidden="true">Wed</span><span class="sr-only">Wednesday</span></th>
+        <th scope="col"><span aria-hidden="true">Thu</span><span class="sr-only">Thursday</span></th>
+        <th scope="col"><span aria-hidden="true">Fri</span><span class="sr-only">Friday</span></th>
+        <th scope="col"><span aria-hidden="true">Sat</span><span class="sr-only">Saturday</span></th>
       </tr>
     </thead>
     <tbody id="grid-body"></tbody>
   </table>
 </main>
 
-<dialog id="dlg" aria-labelledby="dlg-title">
+<dialog id="dlg" aria-labelledby="dlg-title" class="m-auto max-h-[calc(100%-32px)] w-[calc(100%-32px)] max-w-[480px] overflow-auto rounded-2xl border-0 bg-white p-6 text-ink backdrop:bg-[#101828]/60">
   <form id="form" novalidate>
-    <h2 id="dlg-title" tabindex="-1">Add event</h2>
+    <h2 id="dlg-title" tabindex="-1" class="mb-4 text-[22px] font-bold">Add event</h2>
     <p id="form-error" class="err" role="alert" hidden></p>
 
     <section id="day-events-wrap" hidden aria-labelledby="day-events-h">
-      <h3 id="day-events-h">Events on this day</h3>
-      <ul id="day-events"></ul>
+      <h3 id="day-events-h" class="mb-2 text-base font-bold">Events on this day</h3>
+      <ul id="day-events" class="mb-4 grid gap-2"></ul>
     </section>
 
-    <div class="field">
-      <label for="f-title">Title</label>
-      <input id="f-title" name="title" type="text" autocomplete="off" aria-required="true" aria-describedby="hint-title">
-      <span id="hint-title" class="hint">Required, up to 80 characters.</span>
+    <div class="mb-4 flex flex-col gap-1">
+      <label for="f-title" class="font-semibold">Title</label>
+      <input id="f-title" name="title" type="text" autocomplete="off" aria-required="true" aria-describedby="hint-title" class="input">
+      <span id="hint-title" class="text-sm text-muted">Required, up to 80 characters.</span>
       <span id="err-title" class="err" hidden></span>
     </div>
 
-    <div class="field">
-      <label for="f-date">Date</label>
-      <input id="f-date" name="date" type="date" aria-required="true">
+    <div class="mb-4 flex flex-col gap-1">
+      <label for="f-date" class="font-semibold">Date</label>
+      <input id="f-date" name="date" type="date" aria-required="true" class="input">
       <span id="err-date" class="err" hidden></span>
     </div>
 
-    <div class="row">
-      <div class="field">
-        <label for="f-start">Start time (optional)</label>
-        <input id="f-start" name="start" type="time">
+    <div class="grid grid-cols-2 gap-4 narrow:grid-cols-1">
+      <div class="mb-4 flex flex-col gap-1">
+        <label for="f-start" class="font-semibold">Start time (optional)</label>
+        <input id="f-start" name="start" type="time" class="input">
         <span id="err-start" class="err" hidden></span>
       </div>
-      <div class="field">
-        <label for="f-end">End time (optional)</label>
-        <input id="f-end" name="end" type="time">
+      <div class="mb-4 flex flex-col gap-1">
+        <label for="f-end" class="font-semibold">End time (optional)</label>
+        <input id="f-end" name="end" type="time" class="input">
         <span id="err-end" class="err" hidden></span>
       </div>
     </div>
 
-    <div class="field">
-      <label for="f-notes">Notes (optional)</label>
-      <textarea id="f-notes" name="notes" rows="3" aria-describedby="hint-notes"></textarea>
-      <span id="hint-notes" class="hint">Up to 500 characters.</span>
+    <div class="mb-4 flex flex-col gap-1">
+      <label for="f-notes" class="font-semibold">Notes (optional)</label>
+      <textarea id="f-notes" name="notes" rows="3" aria-describedby="hint-notes" class="input resize-y"></textarea>
+      <span id="hint-notes" class="text-sm text-muted">Up to 500 characters.</span>
       <span id="err-notes" class="err" hidden></span>
     </div>
 
-    <div class="actions">
-      <button type="submit" class="btn primary" id="save">Save</button>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button type="submit" class="btn btn-primary" id="save">Save</button>
       <button type="button" class="btn" id="cancel">Cancel</button>
-      <button type="button" class="btn danger" id="delete" hidden>Delete</button>
+      <button type="button" class="btn btn-danger" id="delete" hidden>Delete</button>
     </div>
   </form>
 </dialog>
